@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employment Market Analysis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+    <header>
+        <h1>Employment Market Analysis</h1>
+        <p>Explore job opportunities, salaries and in-demand skills in India</p>
+    </header>
+
+    <main>
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Job Postings</h3>
+                <p id="totalJobs">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Maximum Salary</h3>
+                <p id="averageSalary">Loading...</p>
+            </div>
+
+        </section>
+
+        <!-- Search Jobs -->
+        <section class="filter-section">
+
+            <h2>Search Job Opportunities</h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search job title, location or company..."
+                >
+
+                <button
+                    type="button"
+                    onclick="searchJobs()">
+                    Search
+                </button>
+
+            </div>
+
+            <div id="searchResults"></div>
+
+        </section>
+
+        <!-- Filter Jobs -->
+        <section class="filter-section">
+
+            <h2>Filter Job Opportunities</h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="locationFilter"
+                    placeholder="Enter location..."
+                >
+
+                <input
+                    type="number"
+                    id="minSalary"
+                    placeholder="Minimum salary"
+                    min="0"
+                >
+
+                <input
+                    type="number"
+                    id="maxSalary"
+                    placeholder="Maximum salary"
+                    min="0"
+                >
+
+                <select id="experienceFilter">
+
+                    <option value="">All Experience</option>
+                    <option value="Fresher">Fresher</option>
+                    <option value="1">1 Year</option>
+                    <option value="2">2 Years</option>
+                    <option value="3">3 Years</option>
+                    <option value="5">5+ Years</option>
+
+                </select>
+
+                <button
+                    type="button"
+                    onclick="filterJobs()">
+                    Apply Filters
+                </button>
+
+                <button
+                    type="button"
+                    onclick="resetFilters()">
+                    Reset Filters
+                </button>
+
+            </div>
+
+            <div id="filterResults"></div>
+
+        </section>
+
+        <!-- Top Job Titles -->
+        <section>
+            <h2>Top Job Titles</h2>
+            <div id="jobTitles"></div>
+        </section>
+
+        <!-- Top Job Locations -->
+        <section>
+            <h2>Top Job Locations</h2>
+            <div id="locations"></div>
+        </section>
+
+        <!-- Top Hiring Companies -->
+        <section>
+            <h2>Top Hiring Companies</h2>
+            <div id="companies"></div>
+        </section>
+
+        <!-- Job Market Charts -->
+        <section class="charts-section">
+
+            <h2>Job Market Analysis Charts</h2>
+
+            <div class="chart-container">
+                <h3>Top Job Titles Analysis</h3>
+                <canvas id="jobTitlesChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Top Job Locations Analysis</h3>
+                <canvas id="locationsChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Top Hiring Companies Analysis</h3>
+                <canvas id="companiesChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Salary Analysis -->
+        <section class="charts-section">
+
+            <h2>Salary Analysis</h2>
+
+            <div class="chart-container">
+                <h3>Job Postings by Salary Range</h3>
+                <canvas id="salaryChart"></canvas>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Load JavaScript after HTML -->
+    <script src="script.js"></script>
+
+</body>
+</html>
