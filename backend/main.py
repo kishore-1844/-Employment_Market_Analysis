@@ -1,7 +1,20 @@
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
 from backend.database import get_connection
+
+
+# ==========================================
+# PROJECT PATHS
+# ==========================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
 
 
 # ==========================================
@@ -23,7 +36,7 @@ app.add_middleware(
     allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=["*"]
 )
 
 
@@ -44,15 +57,15 @@ def get_job_columns(conn):
 
 
 # ==========================================
-# 1. HOME API
+# 1. HOME PAGE
 # ==========================================
 
 @app.get("/")
 def home():
 
-    return {
-        "message": "Employment Market Analysis API is running"
-    }
+    return FileResponse(
+        FRONTEND_DIR / "index.html"
+    )
 
 
 # ==========================================
@@ -76,7 +89,6 @@ def total_jobs():
         }
 
     finally:
-
         conn.close()
 
 
@@ -105,7 +117,6 @@ def top_job_titles():
         return [dict(row) for row in rows]
 
     finally:
-
         conn.close()
 
 
@@ -132,7 +143,6 @@ def average_salary():
         }
 
     finally:
-
         conn.close()
 
 
@@ -161,7 +171,6 @@ def top_companies():
         return [dict(row) for row in rows]
 
     finally:
-
         conn.close()
 
 
@@ -191,7 +200,6 @@ def top_locations():
         return [dict(row) for row in rows]
 
     finally:
-
         conn.close()
 
 
@@ -211,18 +219,14 @@ def database_columns():
         ).fetchall()
 
         return [
-
             {
                 "column_name": row["name"],
                 "data_type": row["type"]
             }
-
             for row in rows
-
         ]
 
     finally:
-
         conn.close()
 
 
@@ -273,7 +277,6 @@ def salary_analysis():
         return [dict(row) for row in rows]
 
     finally:
-
         conn.close()
 
 
@@ -344,7 +347,6 @@ def search_jobs(q: str = ""):
         return [dict(row) for row in rows]
 
     finally:
-
         conn.close()
 
 
@@ -609,5 +611,15 @@ def filter_jobs(
         return [dict(row) for row in rows]
 
     finally:
-
         conn.close()
+
+
+# ==========================================
+# FRONTEND STATIC FILES
+# ==========================================
+
+app.mount(
+    "/",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="frontend"
+)
