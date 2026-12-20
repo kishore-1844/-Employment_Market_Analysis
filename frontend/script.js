@@ -1,9 +1,8 @@
-
 // ==========================================
 // EMPLOYMENT MARKET ANALYSIS DASHBOARD
 // ==========================================
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = window.location.origin;
 
 // Store chart instances
 let jobTitlesChartInstance = null;
